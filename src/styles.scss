@@ -1,0 +1,336 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+:root {
+  --tc-indigo: #29366f;
+  --tc-indigo-deep: #1b2554;
+  --tc-indigo-mid: #32438f;
+  --tc-indigo-soft: #eef1fb;
+  --tc-orange: #e96840;
+  --tc-orange-hover: #d85831;
+  --tc-orange-soft: #fdeee8;
+  --tc-green: #2f9d61;
+  --tc-green-soft: #e7f5ec;
+  --tc-amber: #d97706;
+  --tc-amber-soft: #fef3c7;
+  --tc-red: #c62828;
+  --tc-red-soft: #fdecea;
+  --tc-bg: #f4f6fb;
+  --tc-surface: #ffffff;
+  --tc-border: #e3e7f2;
+  --tc-text: #1e2846;
+  --tc-muted: #646e87;
+  --tc-radius: 16px;
+  --tc-shadow: 0 2px 12px rgba(27, 37, 84, 0.05), 0 1px 2px rgba(27, 37, 84, 0.04);
+  --tc-shadow-hover: 0 14px 32px rgba(27, 37, 84, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--tc-bg);
+  color: var(--tc-text);
+  font-family: 'Inter', Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .tc-heading {
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+  color: var(--tc-indigo-deep);
+}
+
+:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tc-orange);
+  outline-offset: 2px;
+}
+
+.tc-page {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 2.8vw, 36px) 48px;
+}
+
+.tc-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tc-page-header h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.tc-page-header p {
+  margin: 4px 0 0;
+  color: var(--tc-muted);
+  font-size: 13.5px;
+}
+
+.tc-card {
+  background: var(--tc-surface) !important;
+  border: 1px solid var(--tc-border) !important;
+  border-radius: var(--tc-radius) !important;
+  box-shadow: var(--tc-shadow) !important;
+}
+
+.tc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.tc-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-radius: var(--tc-radius);
+  box-shadow: var(--tc-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tc-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tc-shadow-hover);
+}
+
+.tc-kpi-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tc-kpi-icon.indigo { background: var(--tc-indigo-soft); color: var(--tc-indigo); }
+.tc-kpi-icon.orange { background: var(--tc-orange-soft); color: var(--tc-orange); }
+.tc-kpi-icon.green  { background: var(--tc-green-soft);  color: var(--tc-green); }
+.tc-kpi-icon.amber  { background: var(--tc-amber-soft);  color: var(--tc-amber); }
+
+.tc-kpi-meta small {
+  display: block;
+  font-size: 12px;
+  color: var(--tc-muted);
+  font-weight: 500;
+}
+
+.tc-kpi-meta strong {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tc-indigo-deep);
+  line-height: 1.25;
+}
+
+.tc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tc-pill.green  { background: var(--tc-green-soft);  color: #166534; }
+.tc-pill.orange { background: var(--tc-orange-soft); color: #b9441f; }
+.tc-pill.indigo { background: var(--tc-indigo-soft); color: var(--tc-indigo); }
+.tc-pill.amber  { background: var(--tc-amber-soft);  color: #92400e; }
+.tc-pill.red    { background: var(--tc-red-soft);    color: var(--tc-red); }
+
+.tc-btn-primary {
+  background: linear-gradient(135deg, #e96840 0%, #f17a54 100%) !important;
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 16px rgba(233, 104, 64, 0.28) !important;
+}
+
+.tc-btn-primary:hover {
+  filter: brightness(0.97);
+}
+
+.tc-btn-indigo {
+  background: linear-gradient(135deg, #24316a 0%, #31428c 100%) !important;
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+}
+
+.tc-btn-green {
+  background: linear-gradient(135deg, #278c55 0%, #2f9d61 100%) !important;
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+}
+
+.tc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tc-table-wrap table {
+  width: 100%;
+}
+
+.tc-empty {
+  text-align: center;
+  padding: 52px 24px;
+  color: var(--tc-muted);
+  border: 1.5px dashed #cfd6e8;
+  border-radius: var(--tc-radius);
+  background: #ffffff;
+}
+
+.tc-empty mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #94a0bc;
+  margin-bottom: 10px;
+}
+
+/* Refinamiento global de campos Angular Material 21 */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-container-shape: 10px;
+  --mdc-outlined-text-field-outline-color: #d6dce9;
+  --mdc-outlined-text-field-hover-outline-color: #29366f;
+  --mdc-outlined-text-field-focus-outline-color: #29366f;
+}
+
+/* Sidebar oscura: forzar tokens MDC de texto e iconos en blanco nitido */
+.shell-sidenav .mat-mdc-nav-list {
+  --mdc-list-list-item-label-text-color: rgba(241, 245, 255, 0.9);
+  --mdc-list-list-item-hover-label-text-color: #ffffff;
+  --mdc-list-list-item-focus-label-text-color: #ffffff;
+  --mdc-list-list-item-leading-icon-color: rgba(203, 214, 247, 0.9);
+  --mdc-list-list-item-hover-leading-icon-color: #ffffff;
+  --mdc-list-list-item-focus-leading-icon-color: #ffffff;
+  --mat-list-list-item-label-text-color: rgba(241, 245, 255, 0.9);
+  --mat-list-list-item-hover-label-text-color: #ffffff;
+  --mat-list-list-item-focus-label-text-color: #ffffff;
+  --mat-list-list-item-leading-icon-color: rgba(203, 214, 247, 0.9);
+  --mat-list-list-item-hover-leading-icon-color: #ffffff;
+  --mat-list-list-item-focus-leading-icon-color: #ffffff;
+  --mat-list-list-item-label-text-size: 13.5px;
+  --mat-list-list-item-label-text-weight: 500;
+}
+
+.shell-sidenav .mat-mdc-list-item .mdc-list-item__primary-text {
+  color: rgba(241, 245, 255, 0.92) !important;
+  font-weight: 500 !important;
+  font-size: 13.5px !important;
+}
+
+.shell-sidenav .mat-mdc-list-item mat-icon,
+.shell-sidenav .mat-mdc-list-item .mat-mdc-list-item-icon {
+  color: rgba(215, 224, 250, 0.92) !important;
+}
+
+.shell-sidenav .mat-mdc-list-item.active-link .mdc-list-item__primary-text,
+.shell-sidenav .mat-mdc-list-item.active-link mat-icon,
+.shell-sidenav .mat-mdc-list-item.active-link .mat-mdc-list-item-icon {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-icon-prefix mat-icon {
+  color: #5b6682;
+  padding-right: 4px;
+}
+
+/* Consistencia global de botones outlined e iconos inline */
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button {
+  border-radius: 10px !important;
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.tc-pill mat-icon {
+  font-size: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.tc-inline-ico {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  vertical-align: middle;
+}
+
+.tc-inline-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tc-btn-danger-outline {
+  color: #c62828 !important;
+  border-color: rgba(198, 40, 40, 0.4) !important;
+}
+
+.tc-btn-danger-outline:hover {
+  background: #fdecea !important;
+}
+
+.tc-legal-dialog-panel .mat-mdc-dialog-surface {
+  padding: 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  box-shadow: 0 24px 64px rgba(17, 24, 58, 0.28) !important;
+}
+
+.tc-paginator {
+  border-top: 1px solid var(--tc-border);
+  background: transparent !important;
+  margin-top: 8px;
+}
+
+.tc-paginator-card {
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid var(--tc-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--tc-shadow);
+}
