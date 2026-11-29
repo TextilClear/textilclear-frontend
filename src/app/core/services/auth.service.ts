@@ -5,7 +5,7 @@ import { Observable, tap } from 'rxjs';
 import { AuthResponse, LoginRequest, RegisterRequest } from '../models/textilclear.models';
 
 const STORAGE_KEY = 'textilclear_session_v2';
-export const API_URL = 'http://localhost:8080/api';
+export const API_URL = 'https://textilclear-backend.onrender.com/api';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
